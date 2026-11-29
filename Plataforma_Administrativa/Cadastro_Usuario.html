@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cadastro de usuário e configuração de perfil de acesso na plataforma Kairós.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Cadastro_Usuario.css">
+    <title>Novo usuário | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            <span>Início</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            <span>Residentes</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Usuarios.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            <span>Usuários</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            <span>Registros</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            <span>Medicamentos</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            <span>Configurações</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                <span>Sair</span>
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">GERENCIAMENTO DE ACESSOS</p>
+                    <h1>Novo usuário</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Caminho da Página-->
+                <nav class="caminho-pagina" aria-label="Caminho da página">
+                    <a href="Usuarios.html">Usuários</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Cadastrar usuário</span>
+                </nav>
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">GERENCIAMENTO DE ACESSOS</p>
+                        <h2 id="titulo-pagina">Cadastrar usuário</h2>
+                        <p>Preencha as etapas para configurar o acesso à plataforma.</p>
+                    </div>
+                </section>
+
+                <!--Formulário de Cadastro-->
+                <form class="formulario-cadastro" id="formulario-usuario" novalidate>
+
+                    <!--Etapas do Cadastro-->
+                    <ol class="indicador-etapas" aria-label="Etapas do cadastro">
+                        <li class="etapa etapa--ativa" data-indicador="1">
+                            <span>1</span>
+
+                            <div>
+                                <strong>Dados pessoais</strong>
+                                <small>Identificação</small>
+                            </div>
+                        </li>
+
+                        <li class="etapa" data-indicador="2">
+                            <span>2</span>
+
+                            <div>
+                                <strong>Acesso</strong>
+                                <small>Perfil e função</small>
+                            </div>
+                        </li>
+
+                        <li class="etapa" data-indicador="3">
+                            <span>3</span>
+
+                            <div>
+                                <strong>Revisão</strong>
+                                <small>Confirmar dados</small>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <!--Dados Pessoais-->
+                    <section class="grupo-formulario etapa-conteudo" data-etapa="1"
+                        aria-labelledby="titulo-dados-pessoais">
+
+                        <div class="grupo-formulario__cabecalho">
+                            <h3 id="titulo-dados-pessoais">Dados pessoais</h3>
+                            <p>Informe os dados de identificação do usuário.</p>
+                        </div>
+
+                        <div class="grade-campos">
+                            <div class="campo campo--largura-total">
+                                <label for="nome-usuario">
+                                    Nome completo
+                                    <span aria-hidden="true">*</span>
+                                </label>
+
+                                <input type="text" id="nome-usuario" name="nomeCompleto" autocomplete="name" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="email-usuario">
+                                    E-mail
+                                    <span aria-hidden="true">*</span>
+                                </label>
+
+                                <input type="email" id="email-usuario" name="email" autocomplete="email" required>
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefone-usuario">Telefone</label>
+                                <input type="tel" id="telefone-usuario" name="telefone" autocomplete="tel"
+                                    placeholder="(00) 00000-0000">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!--Configuração de Acesso-->
+                    <section class="grupo-formulario etapa-conteudo" data-etapa="2"
+                        aria-labelledby="titulo-configuracao-acesso" hidden>
+
+                        <div class="grupo-formulario__cabecalho">
+                            <h3 id="titulo-configuracao-acesso">Configuração de acesso</h3>
+                            <p>Defina o perfil e, quando aplicável, os dados profissionais do usuário.</p>
+                        </div>
+
+                        <div class="grade-campos">
+                            <div class="campo">
+                                <label for="perfil-usuario">
+                                    Perfil de acesso
+                                    <span aria-hidden="true">*</span>
+                                </label>
+
+                                <select id="perfil-usuario" name="perfil" required>
+                                    <option value="">Carregando perfis...</option>
+                                </select>
+                            </div>
+
+                            <div class="campo" id="grupo-cargo" hidden>
+                                <label for="cargo-usuario">
+                                    Cargo / função
+                                    <span aria-hidden="true">*</span>
+                                </label>
+
+                                <select id="cargo-usuario" name="cargo">
+                                    <option value="">Selecione o cargo</option>
+                                </select>
+                            </div>
+
+                            <div class="campo" id="grupo-conselho" hidden>
+                                <label for="registro-conselho">Conselho profissional</label>
+                                <input type="text" id="registro-conselho" name="registroConselho"
+                                    placeholder="Número de registro profissional">
+                            </div>
+
+                            <div class="campo campo--largura-total aviso-acesso">
+                                <p>
+                                    <strong>Provisionamento de acesso:</strong> a criação da credencial temporária e a
+                                    exigência de alteração da senha no primeiro acesso serão habilitadas na integração
+                                    com o backend. Nenhuma senha será criada ou armazenada nesta etapa do frontend.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!--Revisão das Informações-->
+                    <section class="grupo-formulario etapa-conteudo" data-etapa="3"
+                        aria-labelledby="titulo-revisao" hidden>
+
+                        <div class="grupo-formulario__cabecalho">
+                            <h3 id="titulo-revisao">Revise as informações</h3>
+                            <p>Confira os dados informados antes de concluir o cadastro.</p>
+                        </div>
+
+                        <dl class="resumo-cadastro" id="resumo-cadastro">
+                            <div>
+                                <dt>Nome completo</dt>
+                                <dd data-resumo="nome">—</dd>
+                            </div>
+
+                            <div>
+                                <dt>E-mail</dt>
+                                <dd data-resumo="email">—</dd>
+                            </div>
+
+                            <div>
+                                <dt>Telefone</dt>
+                                <dd data-resumo="telefone">Não informado</dd>
+                            </div>
+
+                            <div>
+                                <dt>Perfil de acesso</dt>
+                                <dd data-resumo="perfil">—</dd>
+                            </div>
+
+                            <div>
+                                <dt>Cargo / função</dt>
+                                <dd data-resumo="cargo">Não se aplica</dd>
+                            </div>
+
+                            <div>
+                                <dt>Conselho profissional</dt>
+                                <dd data-resumo="conselho">Não informado</dd>
+                            </div>
+                        </dl>
+
+                        <p class="aviso-revisao">
+                            O cadastro será efetivamente salvo e o acesso provisionado após a integração com o backend.
+                        </p>
+                    </section>
+
+                    <p class="mensagem-formulario" id="mensagem-cadastro-usuario" role="status"
+                        aria-live="polite"></p>
+
+                    <!--Credencial Temporária-->
+                    <div class="credencial-temporaria" id="credencial-temporaria" hidden>
+                        <strong>Credencial temporária criada</strong>
+
+                        <p>
+                            Entregue esta senha ao usuário por um canal seguro. Ela é exibida somente nesta resposta de
+                            cadastro.
+                        </p>
+
+                        <div class="credencial-temporaria__valor">
+                            <code id="senha-temporaria-gerada"></code>
+
+                            <button class="botao botao--secundario" id="copiar-senha-temporaria" type="button">
+                                Copiar senha
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--Ações do Formulário-->
+                    <div class="acoes-formulario">
+                        <a class="botao botao--secundario" href="Usuarios.html">Cancelar</a>
+
+                        <div class="acoes-etapas">
+                            <button class="botao botao--secundario" id="voltar-etapa" type="button" hidden>
+                                Voltar
+                            </button>
+
+                            <button class="botao botao--principal" id="avancar-etapa" type="button">
+                                Continuar
+                            </button>
+
+                            <button class="botao botao--principal" id="concluir-cadastro" type="submit" hidden>
+                                Concluir cadastro
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Cadastro_Usuario.js" defer></script>
+</body>
+
+</html>

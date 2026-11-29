@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta de medicamentos vinculados aos residentes na plataforma Kairós.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Medicamentos.css">
+    <title>Medicamentos | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Medicamentos.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">CONSULTA DE INFORMAÇÕES</p>
+                    <h1>Medicamentos</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">CONSULTA DE INFORMAÇÕES</p>
+                        <h2 id="titulo-pagina">Medicamentos</h2>
+                        <p>Consulte os medicamentos vinculados aos residentes e as informações disponíveis.</p>
+                    </div>
+                </section>
+
+                <!--Consulta de Medicamentos-->
+                <section class="painel-consulta" aria-labelledby="titulo-filtros-medicamentos">
+                    <div class="painel-consulta__cabecalho">
+                        <div>
+                            <h3 id="titulo-filtros-medicamentos">Consultar medicamentos</h3>
+                            <p>Utilize os filtros para consultar os medicamentos vinculados aos residentes.</p>
+                        </div>
+
+                        <span class="etiqueta-consulta">Somente consulta</span>
+                    </div>
+
+                    <!--Filtros-->
+                    <form class="grade-filtros grade-filtros--medicamentos" id="formulario-filtros-medicamentos">
+                        <div class="campo">
+                            <label for="pesquisa-medicamento">Medicamento</label>
+                            <input type="search" id="pesquisa-medicamento" name="medicamento"
+                                placeholder="Nome do medicamento">
+                        </div>
+
+                        <div class="campo">
+                            <label for="residente-medicamento">Residente</label>
+                            <select id="residente-medicamento" name="residente">
+                                <option value="">Todos os residentes</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="situacao-medicamento">Situação</label>
+                            <select id="situacao-medicamento" name="situacao">
+                                <option value="">Todas as situações</option>
+                                <option value="Ativo">Ativo</option>
+                                <option value="Suspenso">Suspenso</option>
+                                <option value="Encerrado">Encerrado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipo-medicamento">Tipo</label>
+                            <select id="tipo-medicamento" name="tipo">
+                                <option value="">Todos os tipos</option>
+                            </select>
+                        </div>
+
+                        <div class="acoes-filtro">
+                            <button class="botao botao--secundario" type="reset"
+                                id="limpar-filtros-medicamentos">Limpar</button>
+                            <button class="botao botao--principal" type="submit"
+                                id="filtrar-medicamentos">Filtrar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!--Listagem de Medicamentos-->
+                <section class="painel-listagem" aria-labelledby="titulo-listagem-medicamentos">
+                    <div class="painel-listagem__cabecalho">
+                        <div>
+                            <h3 id="titulo-listagem-medicamentos">Medicamentos cadastrados</h3>
+                            <p>Consulte as informações e os vínculos disponíveis para cada residente.</p>
+                        </div>
+                    </div>
+
+                    <!--Tabela de Medicamentos-->
+                    <div class="tabela-responsiva" id="area-tabela-medicamentos" hidden>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Medicamento</th>
+                                    <th scope="col">Residente</th>
+                                    <th scope="col">Dosagem</th>
+                                    <th scope="col">Frequência</th>
+                                    <th scope="col">Situação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="corpo-tabela-medicamentos"></tbody>
+                        </table>
+                    </div>
+
+                    <!--Estado Vazio-->
+                    <div class="estado-vazio" id="estado-vazio-medicamentos" role="status">
+                        <div class="estado-vazio__simbolo" aria-hidden="true">—</div>
+                        <h3>Nenhum medicamento disponível</h3>
+                        <p>Nenhum medicamento vinculado corresponde aos critérios informados.</p>
+                    </div>
+
+                    <p class="mensagem-listagem" id="mensagem-medicamentos" role="status" aria-live="polite"></p>
+                </section>
+
+                <!--Informação-->
+                <section class="nota-informativa" aria-label="Informação sobre medicamentos">
+                    <span class="nota-informativa__icone" aria-hidden="true">i</span>
+                    <p>
+                        Esta área é destinada à consulta. A plataforma administrativa não realiza prescrição,
+                        alteração de tratamento ou administração de doses.
+                    </p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Medicamentos.js" defer></script>
+</body>
+
+</html>

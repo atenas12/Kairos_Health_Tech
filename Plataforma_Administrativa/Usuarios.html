@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta e gerenciamento dos usuários da plataforma Kairós.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Usuarios.css">
+    <title>Usuários | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Usuarios.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">GERENCIAMENTO DE ACESSOS</p>
+                    <h1>Usuários</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">GERENCIAMENTO DE ACESSOS</p>
+                        <h2 id="titulo-pagina">Usuários</h2>
+                        <p>Gerencie os usuários e os perfis de acesso à plataforma administrativa.</p>
+                    </div>
+
+                    <a class="botao botao--principal" href="Cadastro_Usuario.html">Cadastrar usuário</a>
+                </section>
+
+                <!--Consulta de Usuários-->
+                <section class="painel-consulta" aria-labelledby="titulo-filtros">
+                    <div class="painel-consulta__cabecalho">
+                        <div>
+                            <h3 id="titulo-filtros">Consultar usuários</h3>
+                            <p>Utilize os filtros para localizar um usuário cadastrado.</p>
+                        </div>
+                    </div>
+
+                    <!--Filtros-->
+                    <form class="grade-filtros" id="formulario-filtros-usuarios">
+                        <div class="campo">
+                            <label for="pesquisa-usuario">Pesquisar usuário</label>
+                            <input type="search" name="pesquisa" id="pesquisa-usuario" placeholder="Nome ou e-mail">
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtro-perfil">Perfil de acesso</label>
+                            <select name="perfil" id="filtro-perfil">
+                                <option value="">Todos os perfis</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtro-status">Situação</label>
+                            <select name="status" id="filtro-status">
+                                <option value="">Todas as situações</option>
+                                <option value="1">Ativos</option>
+                                <option value="0">Inativos</option>
+                            </select>
+                        </div>
+
+                        <div class="acoes-filtro">
+                            <button class="botao botao--secundario" id="limpar-filtros-usuarios"
+                                type="reset">Limpar</button>
+                            <button class="botao botao--principal" id="filtrar-usuarios"
+                                type="submit">Filtrar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!--Listagem de Usuários-->
+                <section class="painel-listagem" aria-labelledby="titulo-listagem">
+                    <div class="painel-listagem__cabecalho">
+                        <div>
+                            <h3 id="titulo-listagem">Usuários cadastrados</h3>
+                            <p>Consulte os dados de acesso e a situação de cada usuário.</p>
+                        </div>
+                    </div>
+
+                    <!--Tabela de Usuários-->
+                    <div class="tabela-responsiva" id="area-tabela-usuarios" hidden>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nome</th>
+                                    <th scope="col">E-mail</th>
+                                    <th scope="col">Perfil</th>
+                                    <th scope="col">Situação</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="corpo-tabela-usuarios"></tbody>
+                        </table>
+                    </div>
+
+                    <!--Estado Vazio-->
+                    <div class="estado-vazio" id="estado-vazio-usuarios" role="status">
+                        <div class="estado-vazio__simbolo" aria-hidden="true">—</div>
+                        <h3>Nenhum usuário cadastrado</h3>
+                        <p>Os usuários cadastrados na instituição serão apresentados aqui.</p>
+                        <a class="botao botao--secundario" href="Cadastro_Usuario.html">Cadastrar primeiro usuário</a>
+                    </div>
+
+                    <p class="mensagem-listagem" id="mensagem-usuarios" role="status" aria-live="polite"></p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Usuarios.js" defer></script>
+</body>
+
+</html>

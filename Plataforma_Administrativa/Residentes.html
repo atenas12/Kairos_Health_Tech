@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta de residentes cadastrados na plataforma Kairós.">
+    <link rel="stylesheet" href="CSS/Residentes.css">
+    <title>Residentes | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Residentes.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">GERENCIAMENTO</p>
+                    <h1>Residentes</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">CADASTROS DA INSTITUIÇÃO</p>
+                        <h2 id="titulo-pagina">Relação de residentes</h2>
+                        <p>Consulte os cadastros de residentes vinculados à instituição.</p>
+                    </div>
+
+                    <a class="botao botao--principal" href="Cadastro_Residente.html">Cadastrar residente</a>
+                </section>
+
+                <!--Consulta de Residentes-->
+                <div class="area-consulta">
+
+                    <!--Filtros-->
+                    <form class="filtros-listagem" id="formulario-filtro" aria-label="Filtros de residentes">
+                        <div class="campo-filtro">
+                            <label for="pesquisa-residente">Pesquisar</label>
+                            <input type="search" name="pesquisa" id="pesquisa-residente"
+                                placeholder="Nome, CPF ou código...">
+                        </div>
+
+                        <div class="campo-filtro">
+                            <label for="filtro-sexo">Sexo</label>
+                            <select id="filtro-sexo">
+                                <option value="">Todos</option>
+                                <option value="feminino">Feminino</option>
+                                <option value="masculino">Masculino</option>
+                                <option value="nao-informado">Não informado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-filtro">
+                            <label for="filtro-faixa">Faixa etária</label>
+                            <select id="filtro-faixa">
+                                <option value="">Todas</option>
+                                <option value="0-59">Até 59 anos</option>
+                                <option value="60-69">60 a 69 anos</option>
+                                <option value="70-79">70 a 79 anos</option>
+                                <option value="80+">80 anos ou mais</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-filtro">
+                            <label for="filtro-situacao">Situação</label>
+                            <select id="filtro-situacao">
+                                <option value="">Todas</option>
+                                <option value="Ativo">Ativo</option>
+                                <option value="Inativo">Inativo</option>
+                                <option value="Transferido">Transferido</option>
+                                <option value="Falecido">Falecido</option>
+                            </select>
+                        </div>
+
+                        <div class="acoes-filtro">
+                            <button class="botao botao--secundario" id="limpar-filtros"
+                                type="reset">Limpar</button>
+                            <button class="botao botao--principal" id="aplicar-filtros"
+                                type="submit">Filtrar</button>
+                        </div>
+                    </form>
+
+                    <!--Listagem-->
+                    <section class="painel-listagem" aria-label="Tabela de residentes">
+                        <div class="painel-listagem__cabecalho">
+                            <h3>Tabela de Residentes</h3>
+                        </div>
+
+                        <p class="painel-listagem__descricao">
+                            Acompanhe os dados cadastrais e a situação atual dos residentes da instituição.
+                        </p>
+
+                        <!--Tabela de Residentes-->
+                        <div class="tabela-responsiva" id="area-tabela-residentes" hidden>
+                            <table class="tabela-residentes">
+                                <thead>
+                                    <tr>
+                                        <th>Prontuário</th>
+                                        <th>Residente</th>
+                                        <th>Idade</th>
+                                        <th>Ingresso</th>
+                                        <th>Contato principal</th>
+                                        <th>Situação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="corpo-tabela-residentes"></tbody>
+                            </table>
+                        </div>
+
+                        <p class="mensagem-listagem" id="mensagem-residentes" role="status"
+                            aria-live="polite"></p>
+
+                        <!--Estado Vazio-->
+                        <div class="estado-vazio" id="estado-residentes" role="status">
+                            <div class="estado-vazio__ilustracao" aria-hidden="true">—</div>
+
+                            <h3>Nenhum residente cadastrado</h3>
+
+                            <p>
+                                Os residentes cadastrados pela instituição serão
+                                apresentados aqui quando os dados estiverem integrados
+                                à plataforma.
+                            </p>
+
+                            <a class="botao botao--secundario" href="Cadastro_Residente.html">
+                                Cadastrar primeiro residente
+                            </a>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Residentes.js" defer></script>
+</body>
+
+</html>

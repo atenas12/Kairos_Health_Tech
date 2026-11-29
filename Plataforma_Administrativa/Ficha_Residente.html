@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ficha cadastral, informações de saúde, contatos e histórico do residente.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Ficha_Residente.css">
+    <title>Ficha do residente | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Residentes.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">INFORMAÇÕES DO RESIDENTE</p>
+                    <h1>Ficha do residente</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Caminho da Página-->
+                <nav class="caminho-pagina" aria-label="Caminho da página">
+                    <a href="Residentes.html">Residentes</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Ficha do residente</span>
+                </nav>
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">INFORMAÇÕES DO RESIDENTE</p>
+                        <h2 id="titulo-pagina">Ficha do residente</h2>
+
+                        <p>
+                            Consulte os dados cadastrais, informações de saúde
+                            e histórico do residente.
+                        </p>
+                    </div>
+
+                    <a class="botao botao--secundario" href="Residentes.html">
+                        Voltar para residentes
+                    </a>
+                </section>
+
+                <!--Ficha do Residente-->
+                <p class="mensagem-ficha" id="mensagem-ficha" role="status" aria-live="polite"></p>
+
+                <section class="painel-ficha" aria-labelledby="titulo-ficha-vazia">
+
+                    <!--Identificação-->
+                    <div class="ficha-identificacao">
+                        <div class="ficha-avatar" aria-hidden="true">
+                            <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                        </div>
+
+                        <div class="ficha-identificacao__texto">
+                            <p class="texto-apoio">PRONTUÁRIO</p>
+                            <h3 id="nome-residente-ficha">Carregando residente...</h3>
+                            <p id="resumo-residente-ficha">Aguarde enquanto os dados são consultados.</p>
+                        </div>
+                    </div>
+
+                    <!--Abas da Ficha-->
+                    <div class="abas-ficha" role="tablist" aria-label="Seções da ficha do residente">
+                        <button class="aba-ficha aba-ficha--ativa" id="aba-dados" type="button" role="tab"
+                            aria-controls="painel-dados" aria-selected="true">
+                            Dados gerais
+                        </button>
+
+                        <button class="aba-ficha" id="aba-saude" type="button" role="tab"
+                            aria-controls="painel-saude" aria-selected="false">
+                            Informações de saúde
+                        </button>
+
+                        <button class="aba-ficha" id="aba-contatos" type="button" role="tab"
+                            aria-controls="painel-contatos" aria-selected="false">
+                            Contatos
+                        </button>
+
+                        <button class="aba-ficha" id="aba-historico" type="button" role="tab"
+                            aria-controls="painel-historico" aria-selected="false">
+                            Histórico
+                        </button>
+                    </div>
+
+                    <!--Conteúdo das Abas-->
+                    <div class="conteudo-abas">
+
+                        <!--Dados Gerais-->
+                        <section class="estado-vazio" id="painel-dados" role="tabpanel" aria-labelledby="aba-dados">
+                            <div class="grade-detalhes" id="dados-gerais-residente"></div>
+
+                            <div class="bloco-ficha">
+                                <h3>Endereço</h3>
+                                <div class="grade-detalhes" id="endereco-residente"></div>
+                            </div>
+                        </section>
+
+                        <!--Informações de Saúde-->
+                        <section class="estado-vazio" id="painel-saude" role="tabpanel" aria-labelledby="aba-saude"
+                            hidden>
+                            <div class="bloco-ficha">
+                                <h3>Informações gerais de saúde</h3>
+                                <div class="grade-detalhes" id="informacoes-saude"></div>
+                            </div>
+
+                            <div class="bloco-ficha">
+                                <h3>Medidas antropométricas</h3>
+                                <div id="medidas-residente"></div>
+                            </div>
+
+                            <div class="bloco-ficha">
+                                <h3>Alergias</h3>
+                                <div id="alergias-residente"></div>
+                            </div>
+
+                            <div class="bloco-ficha">
+                                <h3>Condições de saúde</h3>
+                                <div id="condicoes-residente"></div>
+                            </div>
+                        </section>
+
+                        <!--Contatos-->
+                        <section class="estado-vazio" id="painel-contatos" role="tabpanel"
+                            aria-labelledby="aba-contatos" hidden>
+                            <div id="contatos-residente"></div>
+                        </section>
+
+                        <!--Histórico-->
+                        <section class="estado-vazio" id="painel-historico" role="tabpanel"
+                            aria-labelledby="aba-historico" hidden>
+                            <div class="bloco-ficha">
+                                <h3>Medicamentos vinculados</h3>
+                                <div id="medicamentos-residente"></div>
+                            </div>
+
+                            <div class="bloco-ficha">
+                                <h3>Registros de cuidados</h3>
+                                <div id="registros-residente"></div>
+                            </div>
+
+                            <div class="bloco-ficha">
+                                <h3>Documentos</h3>
+                                <div id="documentos-residente"></div>
+                            </div>
+                        </section>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Ficha_Residente.js" defer></script>
+</body>
+
+</html>

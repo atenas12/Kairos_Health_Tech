@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesso à plataforma administrativa Kairós Health Tech.">
+    <link rel="stylesheet" href="CSS/Login.css">
+    <title>Entrar | Kairós Health Tech</title>
+</head>
+
+<body class="pagina-login">
+
+    <!--Conteúdo Principal-->
+    <main class="login">
+
+        <!--Apresentação-->
+        <section class="login__apresentacao" aria-label="Apresentação da Kairós">
+            <a class="login__marca" href="Login.html" aria-label="Kairós Health Tech">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <div class="login__imagem" aria-hidden="true">
+                <img src="Assets/Images/Login/imagem_banner_tela_login.png" alt="">
+            </div>
+
+            <div class="login__mensagem">
+                <h1>
+                    Mais tecnologia<br>
+                    para um cuidado<br>
+                    mais humano.
+                </h1>
+
+                <p>
+                    A plataforma que centraliza informações e facilita a gestão
+                    das instituições de longa permanência para idosos.
+                </p>
+            </div>
+        </section>
+
+        <!--Área de Login-->
+        <section class="login__conteudo" aria-labelledby="titulo-login">
+            <div class="login__formulario">
+                <h2 id="titulo-login">Bem-vindo(a)!</h2>
+                <p class="login__descricao">Faça login para acessar a plataforma.</p>
+
+                <!--Formulário-->
+                <form id="formulario-login" class="formulario-login" novalidate>
+                    <div class="campo">
+                        <label for="email">
+                            E-mail
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="campo__entrada">
+                            <img src="Assets/Icons/ícone_email.svg" alt="">
+                            <input type="email" id="email" name="email" autocomplete="username"
+                                placeholder="seu@email.com" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">
+                            Senha
+                            <span aria-hidden="true">*</span>
+                        </label>
+
+                        <div class="campo__entrada">
+                            <img src="Assets/Icons/ícone_senha.svg" alt="">
+
+                            <div class="campo__senha">
+                                <input type="password" id="senha" name="senha" autocomplete="current-password"
+                                    placeholder="Digite sua senha" required>
+
+                                <button class="botao-visualizar-senha" id="alternar-senha" type="button"
+                                    aria-label="Mostrar senha" aria-pressed="false">
+                                    <img src="Assets/Icons/ícone_olho.svg" alt="">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="opcoes-login">
+                        <label for="lembrar-acesso">
+                            <input type="checkbox" id="lembrar-acesso" name="lembrarAcesso">
+                            Lembrar de mim
+                        </label>
+
+                        <a href="#recuperacao" id="link-recuperacao">Esqueci minha senha</a>
+                    </div>
+
+                    <p class="mensagem-formulario" id="mensagem-login" role="status" aria-live="polite"></p>
+
+                    <button class="botao-login" id="botao-login" type="submit">
+                        <span>Entrar</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div class="login__decoracao" aria-hidden="true">
+                    <span></span>
+                </div>
+
+                <p class="login__contato">
+                    Ainda não tem uma conta? Entre em contato com o administrador.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="JS/Login.js?v=20261129-1" defer></script>
+</body>
+
+</html>

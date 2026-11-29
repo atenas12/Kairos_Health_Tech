@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta de relatórios e informações consolidadas da instituição.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Relatorios.css">
+    <title>Relatórios | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Relatorios.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">ACOMPANHAMENTO INSTITUCIONAL</p>
+                    <h1>Relatórios</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">ACOMPANHAMENTO INSTITUCIONAL</p>
+                        <h2 id="titulo-pagina">Relatórios</h2>
+                        <p>Consulte informações consolidadas para acompanhamento e gestão da instituição.</p>
+                    </div>
+                </section>
+
+                <!--Parâmetros do Relatório-->
+                <section class="painel-consulta" aria-labelledby="titulo-parametros-relatorio">
+                    <div class="painel-consulta__cabecalho">
+                        <div>
+                            <h3 id="titulo-parametros-relatorio">Parâmetros do relatório</h3>
+                            <p>Selecione os critérios disponíveis para preparar uma consulta.</p>
+                        </div>
+                    </div>
+
+                    <!--Filtros-->
+                    <form class="grade-filtros grade-filtros--relatorios" id="formulario-relatorio">
+                        <div class="campo">
+                            <label for="tipo-relatorio">Tipo de relatório</label>
+                            <select id="tipo-relatorio" name="tipoRelatorio">
+                                <option value="">Selecione um relatório</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="periodo-inicial">Data inicial</label>
+                            <input type="date" id="periodo-inicial" name="dataInicial">
+                        </div>
+
+                        <div class="campo">
+                            <label for="periodo-final">Data final</label>
+                            <input type="date" id="periodo-final" name="dataFinal">
+                        </div>
+
+                        <div class="acoes-filtro">
+                            <button class="botao botao--secundario" type="reset"
+                                id="limpar-relatorio">Limpar</button>
+                            <button class="botao botao--principal" type="submit"
+                                id="consultar-relatorio">Consultar</button>
+                        </div>
+                    </form>
+
+                    <p class="mensagem-relatorio" id="mensagem-relatorio" role="status" aria-live="polite"></p>
+                </section>
+
+                <!--Resultado da Consulta-->
+                <section class="painel-listagem" aria-labelledby="titulo-resultado-relatorio">
+                    <div class="painel-listagem__cabecalho">
+                        <div>
+                            <h3 id="titulo-resultado-relatorio">Resultado da consulta</h3>
+                            <p>Os resultados são apresentados conforme os dados disponíveis no sistema.</p>
+                        </div>
+                    </div>
+
+                    <div class="area-resultado-relatorio" id="area-resultado-relatorio">
+                        <div class="estado-vazio">
+                            <div class="estado-vazio__simbolo">—</div>
+                            <h3>Nenhum relatório consultado</h3>
+                            <p>Selecione o tipo de relatório e, se desejar, um período.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!--Documentos e Relatórios-->
+                <section class="painel-documentos" aria-labelledby="titulo-documentos">
+                    <div>
+                        <h3 id="titulo-documentos">Documentos e relatórios</h3>
+                        <p>Envie e consulte os arquivos registrados pela instituição.</p>
+                    </div>
+
+                    <!--Upload de Documento-->
+                    <form class="formulario-upload-relatorio" id="formulario-upload-relatorio"
+                        enctype="multipart/form-data">
+                        <div class="campo">
+                            <label for="tipo-documento-upload">Tipo do documento</label>
+                            <select id="tipo-documento-upload" name="idTipoRelatorio" required>
+                                <option value="">Selecione o tipo</option>
+                            </select>
+                        </div>
+
+                        <div class="campo campo--arquivo">
+                            <label for="arquivo-documento">Arquivo</label>
+                            <input
+                                type="file"
+                                id="arquivo-documento"
+                                name="arquivo"
+                                accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                                required
+                            >
+
+                            <small>
+                                Formatos permitidos: PDF, JPG, JPEG e PNG. Máximo de 5 MB.
+                            </small>
+                        </div>
+
+                        <div class="acoes-upload">
+                            <button class="botao botao--principal" type="submit"
+                                id="enviar-documento">Enviar documento</button>
+                        </div>
+                    </form>
+
+                    <p class="mensagem-upload" id="mensagem-upload-relatorio" role="status"
+                        aria-live="polite"></p>
+
+                    <!--Lista de Documentos-->
+                    <div class="lista-documentos" id="lista-documentos">
+                        <div class="estado-documentos">
+                            <span>—</span>
+                            <p>Nenhum documento disponível.</p>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Relatorios.js" defer></script>
+    <script src="JS/Upload_Relatorio.js" defer></script>
+</body>
+
+</html>

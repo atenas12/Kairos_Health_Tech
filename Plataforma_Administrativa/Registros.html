@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consulta do histórico de registros de cuidados da plataforma Kairós.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Registros.css">
+    <title>Registros | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Registros.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">ACOMPANHAMENTO E CONSULTA</p>
+                    <h1>Registros</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">ACOMPANHAMENTO E CONSULTA</p>
+                        <h2 id="titulo-pagina">Registros</h2>
+                        <p>
+                            Consulte o histórico de cuidados e as informações
+                            registradas pelos profissionais.
+                        </p>
+                    </div>
+                </section>
+
+                <!--Consulta de Registros-->
+                <section class="painel-consulta" aria-labelledby="titulo-filtros-registros">
+                    <div class="painel-consulta__cabecalho">
+                        <div>
+                            <h3 id="titulo-filtros-registros">Filtros de consulta</h3>
+                            <p>Utilize os filtros para consultar os registros disponíveis na plataforma.</p>
+                        </div>
+                    </div>
+
+                    <!--Filtros-->
+                    <form class="grade-filtros grade-filtros--registros" id="formulario-filtros-registros">
+                        <div class="campo">
+                            <label for="filtro-residente">Residente</label>
+                            <select id="filtro-residente" name="residente">
+                                <option value="">Todos os residentes</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="filtro-tipo-registro">Tipo de registro</label>
+                            <select id="filtro-tipo-registro" name="tipo">
+                                <option value="">Todos os tipos</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="data-inicial">Data inicial</label>
+                            <input id="data-inicial" name="dataInicial" type="date">
+                        </div>
+
+                        <div class="campo">
+                            <label for="data-final">Data final</label>
+                            <input id="data-final" name="dataFinal" type="date">
+                        </div>
+
+                        <div class="acoes-filtro">
+                            <button class="botao botao--secundario" id="limpar-filtros-registros"
+                                type="reset">Limpar</button>
+                            <button class="botao botao--principal" id="filtrar-registros"
+                                type="submit">Filtrar</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!--Histórico de Registros-->
+                <section class="painel-listagem" aria-labelledby="titulo-historico-registros">
+                    <div class="painel-listagem__cabecalho">
+                        <div>
+                            <h3 id="titulo-historico-registros">Histórico de registros</h3>
+                            <p>
+                                Os registros são apresentados para consulta,
+                                preservando a autoria e o histórico original.
+                            </p>
+                        </div>
+
+                        <span class="etiqueta-consulta">Somente consulta</span>
+                    </div>
+
+                    <!--Tabela de Registros-->
+                    <div class="tabela-responsiva" id="area-tabela-registros" hidden>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Data e horário</th>
+                                    <th scope="col">Residente</th>
+                                    <th scope="col">Tipo de registro</th>
+                                    <th scope="col">Responsável</th>
+                                    <th scope="col">Detalhes</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="corpo-tabela-registros"></tbody>
+                        </table>
+                    </div>
+
+                    <!--Estado Vazio-->
+                    <div class="estado-vazio" id="estado-vazio-registros" role="status">
+                        <div class="estado-vazio__simbolo" aria-hidden="true">—</div>
+                        <h3>Nenhum registro disponível</h3>
+                        <p>Nenhum registro corresponde aos critérios informados.</p>
+                    </div>
+
+                    <p class="mensagem-listagem" id="mensagem-registros" role="status" aria-live="polite"></p>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Registros.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configurações institucionais, de acessibilidade, segurança e sistema.">
+    <meta name="theme-color" content="#03334f">
+    <link rel="stylesheet" href="CSS/Configuracoes.css">
+    <title>Configurações | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link" href="Painel_Principal.html">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Configuracoes.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">PREFERÊNCIAS DA PLATAFORMA</p>
+                    <h1>Configurações</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho da Página-->
+                <section class="cabecalho-pagina" aria-labelledby="titulo-pagina">
+                    <div>
+                        <p class="texto-apoio">PREFERÊNCIAS DA PLATAFORMA</p>
+                        <h2 id="titulo-pagina">Configurações</h2>
+                        <p>Consulte e ajuste as preferências administrativas da plataforma.</p>
+                    </div>
+                </section>
+
+                <div class="layout-configuracoes">
+
+                    <!--Navegação das Configurações-->
+                    <nav class="navegacao-configuracoes" aria-label="Seções de configurações">
+                        <a href="#dados-instituicao" class="link-configuracao link-configuracao--ativo">
+                            Instituição
+                        </a>
+
+                        <a href="#aparencia-acessibilidade" class="link-configuracao">
+                            Aparência e acessibilidade
+                        </a>
+
+                        <a href="#seguranca-acesso" class="link-configuracao">
+                            Segurança e acesso
+                        </a>
+
+                        <a href="#preferencias-sistema" class="link-configuracao">
+                            Preferências do sistema
+                        </a>
+
+                        <a href="#backup-sistema" class="link-configuracao">
+                            Backup
+                        </a>
+                    </nav>
+
+                    <!--Formulário de Configurações-->
+                    <div class="conteudo-configuracoes">
+                        <form id="formulario-configuracoes">
+
+                            <!--Dados da Instituição-->
+                            <section class="grupo-configuracao" id="dados-instituicao"
+                                aria-labelledby="titulo-instituicao">
+
+                                <div class="grupo-configuracao__cabecalho">
+                                    <h3 id="titulo-instituicao">Dados da instituição</h3>
+                                    <p>
+                                        Informações institucionais utilizadas na
+                                        identificação da plataforma.
+                                    </p>
+                                </div>
+
+                                <div class="grade-campos">
+                                    <div class="campo campo--largura-total">
+                                        <label for="nome-instituicao">Nome da instituição</label>
+                                        <input type="text" id="nome-instituicao" name="nomeInstituicao"
+                                            autocomplete="organization" placeholder="Informe o nome da instituição">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="documento-instituicao">CNPJ</label>
+                                        <input type="text" id="documento-instituicao" name="cnpj" inputmode="numeric"
+                                            placeholder="00.000.000/0000-00">
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="email-instituicao">E-mail institucional</label>
+                                        <input type="email" id="email-instituicao" name="emailInstitucional"
+                                            placeholder="contato@instituicao.com.br">
+                                    </div>
+
+                                    <div class="campo campo--largura-total">
+                                        <label for="endereco-instituicao">Endereço</label>
+                                        <input type="text" id="endereco-instituicao" name="endereco"
+                                            autocomplete="street-address"
+                                            placeholder="Informe o endereço institucional">
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!--Aparência e Acessibilidade-->
+                            <section class="grupo-configuracao" id="aparencia-acessibilidade"
+                                aria-labelledby="titulo-aparencia">
+
+                                <div class="grupo-configuracao__cabecalho">
+                                    <h3 id="titulo-aparencia">Aparência e acessibilidade</h3>
+                                    <p>Personalize a apresentação visual e os recursos de leitura.</p>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Modo escuro</strong>
+                                        <p>Utilizar uma aparência com fundo escuro na plataforma.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="modo-escuro" name="modoEscuro">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Aumentar tamanho do texto</strong>
+                                        <p>Ampliar a leitura dos conteúdos da plataforma.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="texto-ampliado" name="textoAmpliado">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Reduzir animações</strong>
+                                        <p>Diminuir efeitos de movimento e transições visuais.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="reduzir-animacoes" name="reduzirAnimacoes">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+                            </section>
+
+                            <!--Segurança e Acesso-->
+                            <section class="grupo-configuracao" id="seguranca-acesso"
+                                aria-labelledby="titulo-seguranca">
+
+                                <div class="grupo-configuracao__cabecalho">
+                                    <h3 id="titulo-seguranca">Segurança e acesso</h3>
+                                    <p>
+                                        Defina parâmetros que serão aplicados às
+                                        credenciais dos usuários.
+                                    </p>
+                                </div>
+
+                                <div class="grade-campos">
+                                    <div class="campo">
+                                        <label for="tamanho-senha">Tamanho mínimo da senha</label>
+
+                                        <select id="tamanho-senha" name="tamanhoSenha">
+                                            <option value="">Selecione</option>
+                                            <option value="8">8 caracteres</option>
+                                            <option value="10">10 caracteres</option>
+                                            <option value="12">12 caracteres</option>
+                                            <option value="14">14 caracteres</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo">
+                                        <label for="tempo-inatividade">Tempo de inatividade</label>
+
+                                        <select id="tempo-inatividade" name="tempoInatividade">
+                                            <option value="">Selecione</option>
+                                            <option value="10">10 minutos</option>
+                                            <option value="15">15 minutos</option>
+                                            <option value="20">20 minutos</option>
+                                            <option value="30">30 minutos</option>
+                                            <option value="60">60 minutos</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Exigir letras maiúsculas e minúsculas</strong>
+                                        <p>Incluir os dois formatos de letras na política de senha.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="exigir-letras" name="exigirLetras">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Exigir números</strong>
+                                        <p>Solicitar ao menos um número na senha.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="exigir-numeros" name="exigirNumeros">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Exigir caracteres especiais</strong>
+                                        <p>Solicitar ao menos um caractere especial na senha.</p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="exigir-especiais" name="exigirEspeciais">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+                            </section>
+
+                            <!--Preferências do Sistema-->
+                            <section class="grupo-configuracao" id="preferencias-sistema"
+                                aria-labelledby="titulo-preferencias">
+
+                                <div class="grupo-configuracao__cabecalho">
+                                    <h3 id="titulo-preferencias">Preferências do sistema</h3>
+                                    <p>Configure a quantidade de itens exibidos nas listagens.</p>
+                                </div>
+
+                                <div class="campo campo--preferencia">
+                                    <label for="itens-pagina">Itens por página</label>
+
+                                    <select id="itens-pagina" name="itensPorPagina">
+                                        <option value="">Selecione</option>
+                                        <option value="10">10 itens</option>
+                                        <option value="20">20 itens</option>
+                                        <option value="30">30 itens</option>
+                                        <option value="50">50 itens</option>
+                                    </select>
+                                </div>
+                            </section>
+
+                            <!--Backup-->
+                            <section class="grupo-configuracao" id="backup-sistema" aria-labelledby="titulo-backup">
+
+                                <div class="grupo-configuracao__cabecalho">
+                                    <h3 id="titulo-backup">Backup</h3>
+                                    <p>
+                                        Preferências para a rotina de cópias de
+                                        segurança dos dados.
+                                    </p>
+                                </div>
+
+                                <div class="opcao-configuracao">
+                                    <div>
+                                        <strong>Backup automático</strong>
+                                        <p>
+                                            Habilitar a rotina automatizada de
+                                            cópias de segurança.
+                                        </p>
+                                    </div>
+
+                                    <label class="controle-alternancia">
+                                        <input type="checkbox" id="backup-automatico" name="backupAutomatico">
+                                        <span aria-hidden="true"></span>
+                                        <span class="texto-controle">Ativar</span>
+                                    </label>
+                                </div>
+
+                                <div class="campo campo--preferencia">
+                                    <label for="frequencia-backup">Frequência do backup</label>
+
+                                    <select id="frequencia-backup" name="frequenciaBackup">
+                                        <option value="">Selecione</option>
+                                        <option value="diario">Diário</option>
+                                        <option value="semanal">Semanal</option>
+                                    </select>
+                                </div>
+
+                                <p class="texto-apoio texto-apoio--observacao">
+                                    A execução e o armazenamento dos backups
+                                    dependem da infraestrutura do backend.
+                                </p>
+                            </section>
+
+                            <!--Ações-->
+                            <div class="acoes-configuracoes">
+                                <p id="mensagem-configuracoes" role="status" aria-live="polite"></p>
+
+                                <button class="botao botao--principal" type="submit">
+                                    Salvar preferências
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Configuracoes.js" type="module"></script>
+</body>
+
+</html>

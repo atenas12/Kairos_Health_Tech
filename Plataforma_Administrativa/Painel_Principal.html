@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel principal da plataforma administrativa Kairós.">
+    <link rel="stylesheet" href="CSS/Painel_Principal.css">
+    <title>Painel Principal | Kairós Health Tech</title>
+</head>
+
+<body>
+    <div class="estrutura-plataforma">
+
+        <!--Menu Lateral-->
+        <aside class="menu-lateral" aria-label="Navegação principal">
+            <a class="menu-lateral__marca" href="Painel_Principal.html">
+                <img src="Assets/Images/Branding/LOGO%20ESCURA.png" alt="Kairós Health Tech">
+            </a>
+
+            <p class="menu-lateral__rotulo">MENU PRINCIPAL</p>
+
+            <nav aria-label="Menu principal">
+                <ul class="menu-navegacao">
+                    <li>
+                        <a class="menu-navegacao__link menu-navegacao__link--ativo" href="Painel_Principal.html"
+                            aria-current="page">
+                            <img src="Assets/Icons/ícone_início_menu_navegação.svg" alt="">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Residentes.html">
+                            <img src="Assets/Icons/ícone_residentes_menu_navegação.svg" alt="">
+                            Residentes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Usuarios.html">
+                            <img src="Assets/Icons/ícone_usuários_menu_navegação.svg" alt="">
+                            Usuários
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Registros.html">
+                            <img src="Assets/Icons/ícone_registros_menu_navegação.svg" alt="">
+                            Registros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Medicamentos.html">
+                            <img src="Assets/Icons/ícone_medicamentos_menu_navegação.svg" alt="">
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Relatorios.html">
+                            <img src="Assets/Icons/ícone_relatórios_menu_navegação.svg" alt="">
+                            Relatórios
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="menu-navegacao__link" href="Configuracoes.html">
+                            <img src="Assets/Icons/ícone_configurações_menu_navegação.svg" alt="">
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a class="menu-lateral__sair" href="Login.html">
+                <img src="Assets/Icons/ícone_sair_menu_navegação.svg" alt="">
+                Sair
+            </a>
+        </aside>
+
+        <div class="conteudo-plataforma">
+
+            <!--Barra Superior-->
+            <header class="barra-superior">
+                <div class="barra-superior__titulo">
+                    <p class="texto-apoio">Kairós Nexus</p>
+                    <h1>Painel Principal</h1>
+                </div>
+
+                <div class="usuario-logado">
+                    <img src="Assets/Icons/ícone_usuário_logado_menu_navegação.svg" alt="">
+                    <span>Área administrativa</span>
+                </div>
+            </header>
+
+            <!--Conteúdo Principal-->
+            <main class="conteudo-principal">
+
+                <!--Cabeçalho do Painel-->
+                <section class="cabecalho-painel" aria-labelledby="titulo-boas-vindas">
+                    <div>
+                        <h2 id="titulo-boas-vindas">Olá, Usuário!</h2>
+                        <p>Aqui está um resumo da sua instituição.</p>
+                    </div>
+
+                    <div class="data-painel">
+                        <img src="Assets/Icons/ícone_calendário.svg" alt="">
+                        <time id="data-atual">Data atual</time>
+                    </div>
+                </section>
+
+                <!--Indicadores-->
+                <section class="grade-indicadores" aria-label="Indicadores da instituição">
+                    <article class="indicador">
+                        <div class="indicador__topo">
+                            <span class="indicador__icone">
+                                <img src="Assets/Icons/ícone_total_residentes_dashboard.svg" alt="">
+                            </span>
+
+                            <span>Total de residentes</span>
+                        </div>
+
+                        <strong class="indicador__valor" id="total-residentes">—</strong>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador__topo">
+                            <span class="indicador__icone">
+                                <img src="Assets/Icons/ícone_novos_usuários_dashboard.svg" alt="">
+                            </span>
+
+                            <span>Novos cadastros (mês)</span>
+                        </div>
+
+                        <strong class="indicador__valor" id="novos-cadastros">—</strong>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador__topo">
+                            <span class="indicador__icone">
+                                <img src="Assets/Icons/ícone_usuários_ativos_dashboard.svg" alt="">
+                            </span>
+
+                            <span>Usuários ativos</span>
+                        </div>
+
+                        <strong class="indicador__valor" id="usuarios-ativos">—</strong>
+                    </article>
+
+                    <article class="indicador">
+                        <div class="indicador__topo">
+                            <span class="indicador__icone">
+                                <img src="Assets/Icons/ícone_registros_hoje_dashboard.svg" alt="">
+                            </span>
+
+                            <span>Registros hoje</span>
+                        </div>
+
+                        <strong class="indicador__valor" id="registros-hoje">—</strong>
+                    </article>
+                </section>
+
+                <p class="mensagem-painel" id="mensagem-painel" role="status" aria-live="polite"></p>
+
+                <!--Resumo e Atalhos-->
+                <section class="grade-resumo" aria-label="Resumo e atalhos">
+                    <article class="cartao-resumo">
+                        <h3>Residentes por gênero</h3>
+                        <p>Distribuição dos residentes cadastrados</p>
+
+                        <div class="estado-indicador" id="resumo-genero">
+                            <p>Carregando distribuição...</p>
+                        </div>
+                    </article>
+
+                    <article class="cartao-resumo">
+                        <h3>Idade dos residentes</h3>
+                        <p>Distribuição por faixa etária</p>
+
+                        <div class="estado-indicador" id="resumo-idades">
+                            <p>Carregando distribuição...</p>
+                        </div>
+                    </article>
+
+                    <article class="cartao-resumo cartao-resumo--atalhos">
+                        <h3>Atalhos Rápidos</h3>
+
+                        <div class="lista-atalhos">
+                            <a class="atalho" href="Cadastro_Residente.html">
+                                <img src="Assets/Icons/ícone_cadastrar_residente_atalho_rápido.svg" alt="">
+                                Cadastrar residente
+                            </a>
+
+                            <a class="atalho" href="Medicamentos.html">
+                                <img src="Assets/Icons/ícone_registrar_medicamento_atalho_rápido.svg" alt="">
+                                Registrar medicamento
+                            </a>
+
+                            <a class="atalho" href="Relatorios.html">
+                                <img src="Assets/Icons/ícone_gerar_relatório_atalho_rápido.svg" alt="">
+                                Gerar relatório
+                            </a>
+
+                            <a class="atalho" href="Registros.html">
+                                <img src="Assets/Icons/ícone_ver_registros_atalho_rápido.svg" alt="">
+                                Ver registros
+                            </a>
+                        </div>
+                    </article>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="JS/Painel_Principal.js" defer></script>
+</body>
+
+</html>
